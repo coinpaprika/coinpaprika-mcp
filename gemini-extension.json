@@ -1,0 +1,11 @@
+{
+  "name": "coinpaprika",
+  "version": "1.0.0",
+  "description": "Live crypto market data from CoinPaprika: prices, market caps, exchanges and markets for 12,000+ coins. Hosted server, no API key needed.",
+  "mcpServers": {
+    "coinpaprika": {
+      "httpUrl": "https://mcp.coinpaprika.com/streamable-http"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
