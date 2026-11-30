@@ -116,6 +116,14 @@ If you prefer zero setup, point any MCP-compatible client directly at the hosted
 }
 ```
 
+### Gemini CLI
+
+Install the extension from this repository. It points Gemini CLI at the hosted server, so nothing runs locally:
+
+```bash
+gemini extensions install https://github.com/coinpaprika/coinpaprika-mcp
+```
+
 ## Available Tools (30)
 
 ### Discovery & System
