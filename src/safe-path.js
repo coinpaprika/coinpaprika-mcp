@@ -6,7 +6,7 @@
 // the characters real ids use (an allowlist, not a list of bad characters), every path segment
 // is checked against the same alphabet, and a URL whose path changes when parsed is refused.
 
-// Exchange, tag, person and platform ids: "binance", "defi", "vitalik-buterin", "eth-ethereum".
+// Exchange, tag and platform ids: "binance", "defi", "eth-ethereum".
 export const SLUG_ID = /^[a-z0-9-]+$/;
 // Contract addresses: EVM 0x hex, Solana base58, Sui and Aptos type tags ("0x2::sui::SUI"),
 // dotted forms such as NEAR or Hedera ids, TON base64url. Never only dots.
@@ -21,7 +21,7 @@ const ROUTES = [
   '/key/info', '/changelog/ids',
   `/coins/${S}`, `/coins/${S}/(events|exchanges|markets)`, `/coins/${S}/ohlcv/(latest|today|historical)`,
   `/tickers/${S}`, `/tickers/${S}/historical`,
-  `/people/${S}`, `/tags/${S}`, `/exchanges/${S}`, `/exchanges/${S}/markets`,
+  `/tags/${S}`, `/exchanges/${S}`, `/exchanges/${S}/markets`,
   `/contracts/${S}`, `/contracts/${S}/${S}`, `/contracts/${S}/${S}/historical`,
 ].map((r) => new RegExp(`^${r}$`));
 

@@ -446,14 +446,6 @@ function buildCapabilitiesDocument() {
         cost: 10
       },
       {
-        name: "getPeopleById",
-        description: "Get profile information about a person in crypto (bio, roles, linked projects and accounts). Use when asked 'who is Vitalik Buterin', 'background on X founder', 'projects tied to this person'. Look up the person id first with search.",
-        category: "people",
-        parameters: { personId: { type: "string", required: true } },
-        returns: { type: "object" },
-        cost: 1
-      },
-      {
         name: "getTags",
         description: "List all CoinPaprika tags (categories such as defi, stablecoin, memecoin, ai) used to group coins. Use when asked 'what categories exist', 'list crypto sectors', or to find a tag id before calling getTagById.",
         category: "tags",
@@ -573,7 +565,7 @@ function buildCapabilitiesDocument() {
         description: "Resolve a coin name or symbol ('bitcoin', 'BTC', 'AAVE') to its single canonical CoinPaprika id ('btc-bitcoin', 'aave-new'). Call this FIRST whenever you have a bare symbol or name and want the coin's price, since ids are not derivable from symbols; then pass the id to getTickersById.",
         category: "search",
         parameters: {
-          type: { type: "string", required: true, enum: ["coin", "exchange", "people", "tags"] },
+          type: { type: "string", required: true, enum: ["coin", "exchange", "tags"] },
           query: { type: "string", required: true },
           limit: { type: "integer", required: false, default: 50 }
         },
@@ -770,7 +762,6 @@ const server = new McpServer({
 const OTHER_ID_FORMATS = {
   exchangeId: SLUG_ID,
   tagId: SLUG_ID,
-  personId: SLUG_ID,
   platformId: SLUG_ID,
   contractAddress: CONTRACT_ADDRESS,
 };
@@ -1072,21 +1063,6 @@ server.tool(
   }
 );
 
-// ─── Tool 14: getPeopleById ───
-server.tool(
-  'getPeopleById',
-  "Get the profile of one person in crypto by id: name, description or bio, teams_count, positions held, and linked projects plus social and code accounts. Use for 'who is Vitalik Buterin', 'background on Charlie Lee', 'projects tied to this founder'. Find the personId first with search or resolveId using type 'people'; this tool needs the exact id, not a name. Read-only. Params: personId (required) is a canonical person id such as 'vitalik-buterin' or 'satoshi-nakamoto'; an unknown id returns not found. No API key required.",
-  { personId: z.string().describe("Person ID (e.g., vitalik-buterin)") },
-  async ({ personId }) => {
-    try {
-      const response = await fetchFromAPI(`/people/${encodeURIComponent(personId)}`);
-      return formatMcpResponse(response);
-    } catch (error) {
-      return formatMcpError(error);
-    }
-  }
-);
-
 // ─── Tool 15: getTags ───
 server.tool(
   'getTags',
@@ -1299,15 +1275,15 @@ server.tool(
 // ─── Tool 25: resolveId ───
 server.tool(
   'resolveId',
-  "Resolve a fuzzy coin, exchange, person or tag name or symbol to a ranked list of candidate CoinPaprika ids, best first (take the top one). Call FIRST when you have a bare name or symbol but need an id, since ids are not derivable, then pass the id to getTickersById for price. Returns candidates with id, name, symbol, type and rank; an empty list means no match. Read-only. Params: type (required; one of 'coin', 'exchange', 'people', 'tags') sets entity kind; query (required) is the fuzzy text; limit (optional, default 50, max 250) caps candidates. Answers 'id for AAVE', 'resolve Vitalik'. No API key required.",
+  "Resolve a fuzzy coin, exchange or tag name or symbol to a ranked list of candidate CoinPaprika ids, best first (take the top one). Call FIRST when you have a bare name or symbol but need an id, since ids are not derivable, then pass the id to getTickersById for price. Returns candidates with id, name, symbol, type and rank; an empty list means no match. Read-only. Params: type (required; one of 'coin', 'exchange', 'tags') sets entity kind; query (required) is the fuzzy text; limit (optional, default 50, max 250) caps candidates. Answers 'id for AAVE', 'resolve Binance'. No API key required.",
   {
-    type: z.enum(['coin', 'exchange', 'people', 'tags']).describe("Resource type to resolve"),
+    type: z.enum(['coin', 'exchange', 'tags']).describe("Resource type to resolve"),
     query: z.string().describe("Fuzzy search query"),
     limit: z.number().optional().default(50).describe("Number of results (default: 50, max: 250)")
   },
   async ({ type, query, limit = 50 }) => {
     try {
-      const categoryMap = { coin: 'currencies', exchange: 'exchanges', people: 'people', tags: 'tags' };
+      const categoryMap = { coin: 'currencies', exchange: 'exchanges', tags: 'tags' };
       const c = categoryMap[type] || 'currencies';
       const response = await fetchFromAPI(`/search?${new URLSearchParams({ q: query, c }).toString()}`);
       const key = type === 'coin' ? 'currencies' : type;

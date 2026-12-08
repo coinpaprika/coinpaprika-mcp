@@ -96,8 +96,6 @@ await client.connect(transport);
 for (const [name, args] of [
   ['getExchangeByID', { exchangeId: '../key/info' }],
   ['getTagById', { tagId: '..' }],
-  ['getPeopleById', { personId: '..%2Fkey' }],
-  ['getPeopleById', { personId: '\uFF0E\uFF0E\uFF0Fkey\uFF0Finfo' }],
   ['getExchangeByID', { exchangeId: '..;' }],
   ['getTagById', { tagId: '\u2025' }],
   ['getContracts', { platformId: '.. ' }],
