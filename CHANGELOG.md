@@ -4,6 +4,18 @@ All notable changes to the CoinPaprika MCP Server will be documented in this fil
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-08
+
+### Removed
+
+- **`getPeopleById`.** The CoinPaprika API no longer serves `/v1/people/{id}`: it answers 404 for every person id, so the tool could only fail. The hosted server removed it in 1.8.0 on the same day. `resolveId` no longer accepts `type: "people"`, since the id it returned only fed that tool. `search` still returns people when the API has them. 29 tools remain.
+
+### Changed
+
+- **The README's hosted-server note** says the hosted server has the same 29 tools; it no longer mentions `submitFeedback`, which the hosted server removed in 1.8.0.
+- **`GEMINI.md`**: `rationale` is optional on the hosted server since 1.8.0.
+- **`server.json` follows the hosted server to 1.8.0.**
+
 ## [1.4.3] - 2026-10-28
 
 ### Fixed

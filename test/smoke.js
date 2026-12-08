@@ -99,7 +99,7 @@ async function runTests() {
     send({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
     const toolsResp = await waitForResponse(2);
     const tools = toolsResp.result?.tools || [];
-    assert(tools.length === 30, `Expected 30 tools, got ${tools.length}`);
+    assert(tools.length === 29, `Expected 29 tools, got ${tools.length}`);
     const toolNames = tools.map(t => t.name);
     assert(toolNames.includes('status'), 'Has status tool');
     assert(toolNames.includes('getGlobal'), 'Has getGlobal tool');

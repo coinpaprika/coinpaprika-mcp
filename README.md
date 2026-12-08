@@ -19,7 +19,7 @@ npx @coinpaprika/mcp@latest
 
 CoinPaprika MCP connects Claude to live crypto market data for 12,000+ cryptocurrencies. The free tier needs no API key. [Installation](#installation) | [Configuration](#claude-desktop-integration) | [API Reference](https://api.coinpaprika.com)
 
-> **Prefer zero setup?** Use the hosted MCP server at [mcp.coinpaprika.com](https://mcp.coinpaprika.com): no installation, no API key to start, 31 tools (the 30 here plus `submitFeedback`). See [Hosted server](#hosted-server-no-installation) for transport endpoints.
+> **Prefer zero setup?** Use the hosted MCP server at [mcp.coinpaprika.com](https://mcp.coinpaprika.com): no installation, no API key to start, the same 29 tools. See [Hosted server](#hosted-server-no-installation) for transport endpoints.
 
 ## What Can You Build?
 
@@ -124,7 +124,7 @@ Install the extension from this repository. It points Gemini CLI at the hosted s
 gemini extensions install https://github.com/coinpaprika/coinpaprika-mcp
 ```
 
-## Available Tools (30)
+## Available Tools (29)
 
 ### Discovery & System
 
@@ -162,13 +162,12 @@ gemini extensions install https://github.com/coinpaprika/coinpaprika-mcp
 | `getExchangeByID` | Exchange details | `exchangeId` |
 | `getExchangeMarkets` | Markets on a specific exchange | `exchangeId` |
 
-### Tags & People
+### Tags
 
 | Tool | Description | Required Parameters |
 |------|-------------|---------------------|
 | `getTags` | List all tags/categories | none |
 | `getTagById` | Tag details | `tagId` |
-| `getPeopleById` | Person/team member details | `personId` |
 
 ### Contracts
 
