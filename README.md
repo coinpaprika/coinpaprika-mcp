@@ -19,7 +19,7 @@ npx @coinpaprika/mcp@latest
 
 CoinPaprika MCP connects Claude to live crypto market data for 12,000+ cryptocurrencies. The free tier needs no API key. [Installation](#installation) | [Configuration](#claude-desktop-integration) | [API Reference](https://api.coinpaprika.com)
 
-> **Prefer zero setup?** Use the hosted MCP server at [mcp.coinpaprika.com](https://mcp.coinpaprika.com): no installation, no API key to start, the same 29 tools. See [Hosted server](#hosted-server-no-installation) for transport endpoints.
+> **Prefer zero setup?** Use the hosted MCP server at [mcp.coinpaprika.com](https://mcp.coinpaprika.com): no installation, no API key to start, 30 tools (the 29 here plus the optional `submitFeedback`). See [Hosted server](#hosted-server-no-installation) for transport endpoints.
 
 ## What Can You Build?
 

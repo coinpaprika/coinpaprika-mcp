@@ -24,7 +24,7 @@
     "url": "https://github.com/coinpaprika/coinpaprika-mcp",
     "source": "github"
   },
-  "version": "1.8.0",
+  "version": "1.9.0",
   "remotes": [
     {
       "type": "streamable-http",
