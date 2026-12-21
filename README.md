@@ -1,25 +1,24 @@
-# CoinPaprika MCP Server
+# CoinPaprika MCP server: crypto market data for AI agents
 
 [![smithery badge](https://smithery.ai/badge/coinpaprika/coinpaprika)](https://smithery.ai/servers/coinpaprika/coinpaprika)
 
-A Model Context Protocol (MCP) server that provides on-demand access to CoinPaprika's cryptocurrency market data API. Built specifically for AI assistants like Claude to programmatically fetch real-time prices, tickers, exchange data, OHLCV candles, and more with zero configuration.
-
-## TL;DR
+Ask Claude, Grok Build, Codex, Gemini CLI or any other MCP client about prices, market caps, exchanges and OHLCV for 12,000+ coins. The hosted server needs no install and no API key to start:
 
 ```bash
-# Install globally
-npm install -g @coinpaprika/mcp
+claude mcp add --transport http coinpaprika https://mcp.coinpaprika.com/streamable-http
+```
 
-# Start the server
-coinpaprika-mcp
+![Terminal recording: the hosted CoinPaprika MCP server is added to Claude Code, then Claude compares BTC, ETH and SOL by price, 24h and 7d change and market cap](https://raw.githubusercontent.com/coinpaprika/coinpaprika-mcp/main/assets/demo.gif)
 
-# Or run directly without installation
+For other clients, copy the config from [Hosted server](#hosted-server-no-installation).
+
+To run it on your own machine over stdio (Node.js):
+
+```bash
 npx @coinpaprika/mcp@latest
 ```
 
-CoinPaprika MCP connects Claude to live crypto market data for 12,000+ cryptocurrencies. The free tier needs no API key. [Installation](#installation) | [Configuration](#claude-desktop-integration) | [API Reference](https://api.coinpaprika.com)
-
-> **Prefer zero setup?** Use the hosted MCP server at [mcp.coinpaprika.com](https://mcp.coinpaprika.com): no installation, no API key to start, 30 tools (the 29 here plus the optional `submitFeedback`). See [Hosted server](#hosted-server-no-installation) for transport endpoints.
+[Local install](#installation) | [API docs](https://docs.coinpaprika.com) | [Plans and limits](https://coinpaprika.com/api/pricing)
 
 ## What Can You Build?
 
