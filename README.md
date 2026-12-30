@@ -123,6 +123,25 @@ Install the extension from this repository. It points Gemini CLI at the hosted s
 gemini extensions install https://github.com/coinpaprika/coinpaprika-mcp
 ```
 
+### Codex
+
+```bash
+codex mcp add coinpaprika --url https://mcp.coinpaprika.com/streamable-http
+```
+
+Or install the [plugin](https://github.com/coinpaprika/skills), which adds this server, the DexPaprika server and two skills that teach Codex both APIs:
+
+```bash
+codex plugin marketplace add coinpaprika/skills
+codex plugin add coinpaprika-skills@coinpaprika
+```
+
+To use your own key, set it as an environment variable and add this line under `[mcp_servers.coinpaprika]` in `~/.codex/config.toml`:
+
+```toml
+env_http_headers = { "Authorization" = "COINPAPRIKA_API_KEY" }
+```
+
 ## Available Tools (29)
 
 ### Discovery & System
