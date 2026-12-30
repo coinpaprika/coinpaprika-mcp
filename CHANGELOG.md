@@ -4,6 +4,9 @@ All notable changes to the CoinPaprika MCP Server will be documented in this fil
 
 ## [Unreleased]
 
+### Added
+- **Codex setup in the README**: the hosted server, the plugin and your own API key.
+
 ## [1.5.0] - 2026-12-08
 
 ### Removed
