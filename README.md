@@ -142,6 +142,10 @@ To use your own key, set it as an environment variable and add this line under `
 env_http_headers = { "Authorization" = "COINPAPRIKA_API_KEY" }
 ```
 
+### Automatio
+
+Add the hosted server to [Automatio](https://automatio.ai): open **Integrations > MCP**, click **Add by URL**, enter the name `CoinPaprika` and the URL `https://mcp.coinpaprika.com/streamable-http`, choose **No sign-in**, then click **Save and continue**.
+
 ## Available Tools (29)
 
 ### Discovery & System
